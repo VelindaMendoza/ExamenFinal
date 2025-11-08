@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Registrar Vehículo</title></head>
+<body>
+  <h1>Registrar Vehículo</h1>
+  <form action="/guardar" method="POST">
+    <input name="MARCA_10" placeholder="Marca" required>
+    <input name="MODELO_10" placeholder="Modelo" required>
+    <input name="PRECIO_10" placeholder="Precio" type="number" step="0.01" required>
+    <input name="CANTIDAD_10" placeholder="Cantidad" type="number" required>
+    <button type="submit">Guardar en BD</button>
+  </form>
+  <a href="/">Volver a lista</a>
+</body>
+</html>

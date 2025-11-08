@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Vehículos</title></head>
+<body>
+  <h1>Vehículos en BD</h1>
+  <a href="/index10">Agregar nuevo</a>
+  <table border="1">
+    <tr><th>ID</th><th>Marca</th><th>Modelo</th><th>Precio</th><th>Cantidad</th><th>Acciones</th></tr>
+    <% vehiculos.forEach(v => { %>
+      <tr>
+        <td><%= v.ID_VEHICULO_10 %></td>
+        <td><%= v.MARCA_10 %></td>
+        <td><%= v.MODELO_10 %></td>
+        <td><%= v.PRECIO_10 %></td>
+        <td><%= v.CANTIDAD_10 %></td>
+        <td>
+          <form action="/eliminar" method="POST" style="display:inline;">
+            <input type="hidden" name="ID_VEHICULO_10" value="<%= v.ID_VEHICULO_10 %>">
+            <button>Eliminar</button>
+          </form>
+          <form action="/actualizar" method="POST" style="display:inline;">
+            <input type="hidden" name="ID_VEHICULO_10" value="<%= v.ID_VEHICULO_10 %>">
+            <input name="MARCA_10" value="<%= v.MARCA_10 %>" required>
+            <input name="MODELO_10" value="<%= v.MODELO_10 %>" required>
+            <input name="PRECIO_10" value="<%= v.PRECIO_10 %>" type="number" step="0.01" required>
+            <input name="CANTIDAD_10" value="<%= v.CANTIDAD_10 %>" type="number" required>
+            <button>Actualizar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>
